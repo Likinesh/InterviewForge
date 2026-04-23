@@ -1,0 +1,96 @@
+@use "./styles/btn.scss";
+
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@600;700&display=swap");
+
+:root {
+    color-scheme: dark;
+
+    --font-body: "Manrope", "Segoe UI", sans-serif;
+    --font-display: "Sora", "Segoe UI", sans-serif;
+
+    --bg-page:
+        radial-gradient(circle at 10% 20%, rgba(212, 59, 130, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 90% 85%, rgba(57, 145, 255, 0.14) 0%, transparent 48%),
+        linear-gradient(145deg, #0b1020 0%, #121a2f 45%, #0a1327 100%);
+
+    --text-primary: #eaf1ff;
+    --text-secondary: #b9c8ec;
+    --text-muted: #94a8d6;
+
+    --accent-pink: #ff83c2;
+    --accent-pink-soft: #ffd0e7;
+    --accent-blue: #6fb2ff;
+
+    --glass-surface: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+    --glass-surface-strong: linear-gradient(155deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06));
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --glass-border-strong: rgba(255, 255, 255, 0.28);
+
+    --surface-input: rgba(8, 16, 36, 0.45);
+    --surface-input-focus: rgba(9, 19, 42, 0.66);
+    --surface-input-placeholder: rgba(194, 210, 246, 0.72);
+
+    --radius-sm: 0.75rem;
+    --radius-md: 1rem;
+
+    --shadow-card: 0 24px 48px rgba(0, 0, 0, 0.42);
+    --shadow-btn: 0 12px 26px rgba(2, 9, 28, 0.45);
+    --focus-ring: rgba(109, 177, 255, 0.38);
+
+    --motion-fast: 0.2s;
+    --motion-normal: 0.3s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    background: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-display);
+    color: var(--text-primary);
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+}
+
+p,
+label,
+input,
+button,
+a {
+    font-family: var(--font-body);
+}
+
+a {
+    color: var(--accent-pink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
