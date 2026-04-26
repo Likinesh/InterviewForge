@@ -1,14 +1,13 @@
 import React from "react";
 import { useAuth } from "../hooks/useAuth";
-import AuthLoading from "./AuthLoading";
+import Loader from "../../../components/Loader";
 import { Navigate } from "react-router";
 
 const ProtectedRoute = ({ children }) => {
-  const navigate = useNavigate();
   const { user, loading } = useAuth();
 
   if (loading) {
-    return <AuthLoading label="Checking authentication..." />;
+    return <Loader text="Checking authentication..." />;
   }
 
   if (!user) {

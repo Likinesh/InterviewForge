@@ -125,6 +125,80 @@ async function getMeController(req, res) {
       id: user._id,
       username: user.username,
       email: user.email,
+      defaultResumeText: user.defaultResumeText,
+      defaultSelfDescription: user.defaultSelfDescription,
+      hasCompletedOnboarding: user.hasCompletedOnboarding,
+    },
+  });
+}
+
+/**
+ * @name updateProfileController
+ * @description update user profile details like defaultResumeText and defaultSelfDescription
+ * @access private
+ */
+async function updateProfileController(req, res) {
+  const { defaultResumeText, defaultSelfDescription } = req.body;
+  const user = await userModel.findByIdAndUpdate(
+    req.user.id,
+    { defaultResumeText, defaultSelfDescription },
+    { new: true }
+  );
+
+  res.status(200).json({
+    message: "Profile updated successfully",
+    user: {
+      id: user._id,
+      username: user.username,
+      email: user.email,
+      defaultResumeText: user.defaultResumeText,
+      defaultSelfDescription: user.defaultSelfDescription,
+      hasCompletedOnboarding: user.hasCompletedOnboarding,
+    },
+  });
+}
+
+/**
+ * @name updatePasswordController
+ * @description update user password
+ * @access private
+ */
+async function updatePasswordController(req, res) {
+  const { currentPassword, newPassword } = req.body;
+  const user = await userModel.findById(req.user.id);
+
+  const isPasswordValid = await bcrypt.compare(currentPassword, user.password);
+  if (!isPasswordValid) {
+    return res.status(400).json({ message: "Invalid current password" });
+  }
+
+  user.password = await bcrypt.hash(newPassword, 10);
+  await user.save();
+
+  res.status(200).json({ message: "Password updated successfully" });
+}
+
+/**
+ * @name completeOnboardingController
+ * @description mark user's onboarding as completed
+ * @access private
+ */
+async function completeOnboardingController(req, res) {
+  const user = await userModel.findByIdAndUpdate(
+    req.user.id,
+    { hasCompletedOnboarding: true },
+    { new: true }
+  );
+
+  res.status(200).json({
+    message: "Onboarding completed successfully",
+    user: {
+      id: user._id,
+      username: user.username,
+      email: user.email,
+      defaultResumeText: user.defaultResumeText,
+      defaultSelfDescription: user.defaultSelfDescription,
+      hasCompletedOnboarding: user.hasCompletedOnboarding,
     },
   });
 }
@@ -134,4 +208,7 @@ module.exports = {
   loginUserController,
   logoutUserController,
   getMeController,
+  updateProfileController,
+  updatePasswordController,
+  completeOnboardingController,
 };

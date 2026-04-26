@@ -7,60 +7,44 @@ const api = axios.create({
 })
 
 export async function register({ username, email, password }) {
-
-    try {
-        const response = await api.post('/api/auth/register', {
-            username, email, password
-        })
-
-        return response.data
-
-    } catch (err) {
-
-        console.log(err)
-
-    }
-
+    const response = await api.post('/api/auth/register', {
+        username, email, password
+    })
+    return response.data
 }
 
 export async function login({ email, password }) {
-
-    try {
-
-        const response = await api.post("/api/auth/login", {
-            email, password
-        })
-
-        return response.data
-
-    } catch (err) {
-        console.log(err)
-    }
-
+    const response = await api.post("/api/auth/login", {
+        email, password
+    })
+    return response.data
 }
 
 export async function logout() {
-    try {
-
-        const response = await api.get("/api/auth/logout")
-
-        return response.data
-
-    } catch (err) {
-        console.error(err)
-    }
+    const response = await api.get("/api/auth/logout")
+    return response.data
 }
 
 export async function getMe() {
+    const response = await api.get("/api/auth/get-me")
+    return response.data
+}
 
-    try {
+export async function updateProfile({ defaultResumeText, defaultSelfDescription }) {
+    const response = await api.put("/api/auth/profile", {
+        defaultResumeText, defaultSelfDescription
+    })
+    return response.data
+}
 
-        const response = await api.get("/api/auth/get-me")
+export async function updatePassword({ currentPassword, newPassword }) {
+    const response = await api.put("/api/auth/password", {
+        currentPassword, newPassword
+    })
+    return response.data
+}
 
-        return response.data
-
-    } catch (err) {
-        console.log(err)
-    }
-
+export async function completeOnboarding() {
+    const response = await api.put("/api/auth/complete-onboarding")
+    return response.data
 }

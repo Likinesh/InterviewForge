@@ -1,6 +1,6 @@
-import { useContext, useEffect } from "react";
+import { useContext } from "react";
 import { AuthContext } from "../auth.context";
-import { login, register, logout, getMe } from "../services/auth.api";
+import { login, register, logout, updateProfile, updatePassword, completeOnboarding } from "../services/auth.api";
 import { toast } from "react-hot-toast";
 
 
@@ -50,24 +50,41 @@ export const useAuth = () => {
         }
     }
 
-    useEffect(() => {
-
-        const getAndSetUser = async () => {
-            try {
-
-                const data = await getMe()
-                setUser(data.user)
-            } catch (err) {
-                console.error(err)
-            } finally {
-                setLoading(false)
-            }
+    const handleUpdateProfile = async (data) => {
+        setLoading(true)
+        try {
+            const response = await updateProfile(data)
+            setUser(response.user)
+            toast.success("Profile updated successfully!")
+        } catch (err) {
+            toast.error(err.response?.data?.message || err.message || "Profile update failed")
+        } finally {
+            setLoading(false)
         }
+    }
 
-        getAndSetUser()
+    const handleUpdatePassword = async (data) => {
+        setLoading(true)
+        try {
+            await updatePassword(data)
+            toast.success("Password updated successfully!")
+        } catch (err) {
+            toast.error(err.response?.data?.message || err.message || "Password update failed")
+        } finally {
+            setLoading(false)
+        }
+    }
 
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [])
+    const handleCompleteOnboarding = async () => {
+        try {
+            const response = await completeOnboarding()
+            setUser(response.user)
+        } catch (err) {
+            console.error("Failed to complete onboarding:", err)
+        }
+    }
 
-    return { user, loading, handleRegister, handleLogin, handleLogout }
+
+
+    return { user, loading, handleRegister, handleLogin, handleLogout, handleUpdateProfile, handleUpdatePassword, handleCompleteOnboarding }
 }

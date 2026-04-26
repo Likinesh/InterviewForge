@@ -115,4 +115,24 @@ async function generateResumePdf({ resume, selfDescription, jobDescription }) {
     return pdfBuffer
 }
 
-module.exports = { generateInterviewReport, generateResumePdf }
+async function fixResumeAi({ resume, selfDescription, jobDescription, skillGaps }) {
+    const prompt = `You are an expert resume writer.
+I have a candidate whose profile was evaluated against a job description.
+Original Resume: ${resume || "Not provided"}
+Self Description: ${selfDescription || "Not provided"}
+Job Description: ${jobDescription}
+
+Identified Skill Gaps: ${JSON.stringify(skillGaps)}
+
+Your task is to rewrite the candidate's resume (or self description) to better highlight their skills and experience for this specific job, while addressing the skill gaps where possible (e.g., by emphasizing related technologies or transferable skills they already have). Do not invent completely fake experience, but optimize the presentation to maximize the ATS match score.
+Return the tailored resume strictly in Markdown format.`
+
+    const response = await ai.models.generateContent({
+        model: "gemini-3-flash-preview",
+        contents: prompt
+    })
+
+    return response.text
+}
+
+module.exports = { generateInterviewReport, generateResumePdf, fixResumeAi }

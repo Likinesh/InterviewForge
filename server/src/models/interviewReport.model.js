@@ -13,9 +13,11 @@ const technicalQuestionSchema = new mongoose.Schema({
     answer: {
         type: String,
         required: [ true, "Answer is required" ]
+    },
+    isBookmarked: {
+        type: Boolean,
+        default: false
     }
-}, {
-    _id: false
 })
 
 const behavioralQuestionSchema = new mongoose.Schema({
@@ -30,9 +32,11 @@ const behavioralQuestionSchema = new mongoose.Schema({
     answer: {
         type: String,
         required: [ true, "Answer is required" ]
+    },
+    isBookmarked: {
+        type: Boolean,
+        default: false
     }
-}, {
-    _id: false
 })
 
 const skillGapSchema = new mongoose.Schema({
@@ -70,6 +74,9 @@ const interviewReportSchema = new mongoose.Schema({
         required: [ true, "Job description is required" ]
     },
     resume: {
+        type: String,
+    },
+    tailoredResume: {
         type: String,
     },
     selfDescription: {

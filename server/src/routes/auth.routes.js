@@ -36,4 +36,37 @@ authRouter.get(
   authController.getMeController,
 );
 
+/**
+ * @route PUT /api/auth/profile
+ * @description update user profile details
+ * @access private
+ */
+authRouter.put(
+  "/profile",
+  authMiddleware.authUser,
+  authController.updateProfileController,
+);
+
+/**
+ * @route PUT /api/auth/password
+ * @description update user password
+ * @access private
+ */
+authRouter.put(
+  "/password",
+  authMiddleware.authUser,
+  authController.updatePasswordController,
+);
+
+/**
+ * @route PUT /api/auth/complete-onboarding
+ * @description mark user's onboarding as completed
+ * @access private
+ */
+authRouter.put(
+  "/complete-onboarding",
+  authMiddleware.authUser,
+  authController.completeOnboardingController,
+);
+
 module.exports = authRouter;

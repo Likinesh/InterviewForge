@@ -17,6 +17,21 @@ const userSchema = new mongoose.Schema({
     password: {
         type: String,
         required: true
+    },
+
+    defaultResumeText: {
+        type: String,
+        default: ""
+    },
+
+    defaultSelfDescription: {
+        type: String,
+        default: ""
+    },
+
+    hasCompletedOnboarding: {
+        type: Boolean,
+        default: false
     }
 })
 

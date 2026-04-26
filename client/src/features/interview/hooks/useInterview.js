@@ -1,4 +1,4 @@
-import { getAllInterviewReports, generateInterviewReport, getInterviewReportById, generateResumePdf } from "../services/interview.api"
+import { getAllInterviewReports, generateInterviewReport, getInterviewReportById, generateResumePdf, fixResume, toggleBookmark, getTrends } from "../services/interview.api"
 import { useContext, useEffect } from "react"
 import { InterviewContext } from "../interview.context"
 import { useParams } from "react-router"
@@ -14,7 +14,7 @@ export const useInterview = () => {
         throw new Error("useInterview must be used within an InterviewProvider")
     }
 
-    const { loading, setLoading, report, setReport, reports, setReports } = context
+    const { loading, setLoading, report, setReport, reports, setReports, trends, setTrends } = context
 
     const generateReport = async ({ jobDescription, selfDescription, resumeFile }) => {
         setLoading(true)
@@ -84,15 +84,60 @@ export const useInterview = () => {
         }
     }
 
+    const fetchTrends = async () => {
+        try {
+            const response = await getTrends()
+            setTrends(response.trends)
+        } catch (error) {
+            console.log(error)
+        }
+    }
+
     useEffect(() => {
         if (interviewId) {
             getReportById(interviewId)
         } else {
             getReports()
+            fetchTrends()
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [ interviewId ])
 
-    return { loading, report, reports, generateReport, getReportById, getReports, getResumePdf }
+    const fixResumeAction = async (interviewId) => {
+        setLoading(true)
+        try {
+            const response = await fixResume(interviewId)
+            setReport(prev => ({ ...prev, tailoredResume: response.tailoredResume }))
+            toast.success(response.message || "Resume tailored!")
+            return response.tailoredResume
+        } catch (error) {
+            console.log(error)
+            toast.error(error.response?.data?.message || "Failed to tailor resume")
+        } finally {
+            setLoading(false)
+        }
+    }
+
+    const toggleBookmarkAction = async (interviewId, questionId, type) => {
+        try {
+            const response = await toggleBookmark(interviewId, questionId, type)
+            setReport(prev => {
+                const newReport = { ...prev }
+                const questions = type === 'technical' ? newReport.technicalQuestions : newReport.behavioralQuestions
+                const qIndex = questions.findIndex(q => q._id === questionId)
+                if (qIndex > -1) {
+                    questions[qIndex].isBookmarked = response.isBookmarked
+                }
+                return newReport
+            })
+            toast.success(response.isBookmarked ? "Question bookmarked" : "Bookmark removed")
+            return response.isBookmarked
+        } catch (error) {
+            console.log(error)
+            toast.error(error.response?.data?.message || "Failed to toggle bookmark")
+        }
+    }
+
+    return { loading, report, reports, generateReport, getReportById, getReports, getResumePdf, fixResumeAction, toggleBookmarkAction, trends, fetchTrends }
 
 }
