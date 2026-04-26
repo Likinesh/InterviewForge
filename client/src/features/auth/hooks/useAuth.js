@@ -1,97 +1,73 @@
 import { useContext, useEffect } from "react";
-import toast from "react-hot-toast";
-import { AuthContext } from "../auth.context.jsx";
-import {
-  registerUser,
-  loginUser,
-  logoutUser,
-  getProfile,
-} from "../services/auth.api";
+import { AuthContext } from "../auth.context";
+import { login, register, logout, getMe } from "../services/auth.api";
+import { toast } from "react-hot-toast";
+
+
 
 export const useAuth = () => {
-  const { user, setUser, setLoading, loading } = useContext(AuthContext);
 
-  const handleLogin = async ({ email, password }) => {
-    setLoading(true);
-    try {
-      const data = await loginUser({ email, password });
-      setUser(data.user);
-      toast.success("Login successful.");
-      return data;
-    } catch (error) {
-      const message = error.message || "Login failed. Please try again.";
-      toast.error(message);
-      throw error;
-    } finally {
-      setLoading(false);
+    const context = useContext(AuthContext)
+    const { user, setUser, loading, setLoading } = context
+
+
+    const handleLogin = async ({ email, password }) => {
+        setLoading(true)
+        try {
+            const data = await login({ email, password })
+            setUser(data.user)
+            toast.success("Welcome back!")
+        } catch (err) {
+            toast.error(err.response?.data?.message || err.message || "Login failed")
+        } finally {
+            setLoading(false)
+        }
     }
-  };
 
-  const handleRegister = async ({ username, email, password, name }) => {
-    setLoading(true);
-    try {
-      const data = await registerUser({ username, email, password, name });
-      setUser(data.user);
-      toast.success("Registration successful.");
-      return data;
-    } catch (error) {
-      const message = error.message || "Registration failed. Please try again.";
-      toast.error(message);
-      throw error;
-    } finally {
-      setLoading(false);
+    const handleRegister = async ({ username, email, password }) => {
+        setLoading(true)
+        try {
+            const data = await register({ username, email, password })
+            setUser(data.user)
+            toast.success("Registration successful!")
+        } catch (err) {
+            toast.error(err.response?.data?.message || err.message || "Registration failed")
+        } finally {
+            setLoading(false)
+        }
     }
-  };
 
-  const handleLogout = async () => {
-    setLoading(true);
-    try {
-      await logoutUser();
-      setUser(null);
-      toast.success("Logged out successfully.");
-    } catch (error) {
-      const message = error.message || "Logout failed. Please try again.";
-      toast.error(message);
-      throw error;
-    } finally {
-      setLoading(false);
+    const handleLogout = async () => {
+        setLoading(true)
+        try {
+            await logout()
+            setUser(null)
+            toast.success("Logged out successfully")
+        } catch (err) {
+            toast.error(err.response?.data?.message || "Logout failed")
+        } finally {
+            setLoading(false)
+        }
     }
-  };
 
-  const getAuthenticatedUser = async () => {
-    setLoading(true);
-    try {
-      const data = await getProfile();
-      setUser(data.user);
-    } catch (error) {
-      setUser(null);
-    } finally {
-      setLoading(false);
-    }
-  };
+    useEffect(() => {
 
-  useEffect(() => {
-    const getandsetUser = async () => {
-      try {
-        const data = await getAuthenticatedUser();
-      } catch (error) {
-        setUser(null);
-      } finally {
-        setLoading(false);
-      } 
-    };
+        const getAndSetUser = async () => {
+            try {
 
-    getandsetUser();
-  }, []);
+                const data = await getMe()
+                setUser(data.user)
+            } catch (err) {
+                console.error(err)
+            } finally {
+                setLoading(false)
+            }
+        }
 
-  return {
-    user,
-    setUser,
-    setLoading,
-    loading,
-    handleLogin,
-    handleRegister,
-    handleLogout,
-    getAuthenticatedUser,
-  };
-};
+        getAndSetUser()
+
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [])
+
+    return { user, loading, handleRegister, handleLogin, handleLogout }
+}

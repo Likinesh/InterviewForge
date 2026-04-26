@@ -1,79 +1,61 @@
-import React from "react";
-import "../auth.form.scss";
-import { Link, useNavigate } from "react-router";
-import { useAuth } from "../hooks/useAuth";
-import AuthLoading from "../components/AuthLoading";
+import React,{useState} from 'react'
+import { useNavigate, Link } from 'react-router'
+import Loader from '../../../components/Loader'
+import { useAuth } from '../hooks/useAuth'
 
-const RegisterPage = () => {
-  const navigate = useNavigate();
-  const { handleRegister } = useAuth();
+const Register = () => {
 
-  const [username, setUsername] = React.useState("");
-  const [email, setEmail] = React.useState("");
-  const [password, setPassword] = React.useState("");
-  const [isSubmitting, setIsSubmitting] = React.useState(false);
+    const navigate = useNavigate()
+    const [ username, setUsername ] = useState("")
+    const [ email, setEmail ] = useState("")
+    const [ password, setPassword ] = useState("")
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    try {
-      await handleRegister({ username, email, password });
-      navigate("/");
-    } catch (error) {
-      console.error("Registration failed:", error);
-    } finally {
-      setIsSubmitting(false);
+    const {loading,handleRegister} = useAuth()
+    
+    const handleSubmit = async (e) => {
+        e.preventDefault()
+        await handleRegister({username,email,password})
+        navigate("/")
     }
-  };
 
-  if (isSubmitting) {
-    return <AuthLoading label="Creating your account..." />;
-  }
+    if(loading){
+        return <Loader text="Registering your account..." />
+    }
 
-  return (
-    <main className="auth-page">
-      <div className="form-container">
-        <h1>Register</h1>
-        <form onSubmit={handleSubmit}>
-          <div className="input-grp">
-            <label htmlFor="username">Username</label>
-            <input
-              type="text"
-              id="username"
-              name="username"
-              onChange={(e) => setUsername(e.target.value)}
-              value={username}
-              placeholder="Enter username..."
-            />
-          </div>
-          <div className="input-grp">
-            <label htmlFor="email">Email</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              onChange={(e) => setEmail(e.target.value)}
-              value={email}
-              placeholder="Enter email address..."
-            />
-          </div>
-          <div className="input-grp">
-            <label htmlFor="password">Password</label>
-            <input
-              type="password"
-              id="password"
-              name="password"
-              onChange={(e) => setPassword(e.target.value)}
-              value={password}
-              placeholder="Enter password..."
-            />
-          </div>
-          <button className="btn btn-primary">Register</button>
-        </form>
-        <p>Already have an account? <Link to="/login">Login</Link></p>
-      </div>
-    </main>
-  );
-};
+    return (
+        <main>
+            <div className="form-container">
+                <h1>Register</h1>
 
-export default RegisterPage;
+                <form onSubmit={handleSubmit}>
+
+                    <div className="input-group">
+                        <label htmlFor="username">Username</label>
+                        <input
+                            onChange={(e) => { setUsername(e.target.value) }}
+                            type="text" id="username" name='username' placeholder='Enter username' />
+                    </div>
+                    <div className="input-group">
+                        <label htmlFor="email">Email</label>
+                        <input
+                            onChange={(e) => { setEmail(e.target.value) }}
+                            type="email" id="email" name='email' placeholder='Enter email address' />
+                    </div>
+                    <div className="input-group">
+                        <label htmlFor="password">Password</label>
+                        <input
+                            onChange={(e) => { setPassword(e.target.value) }}
+                            type="password" id="password" name='password' placeholder='Enter password' />
+                    </div>
+
+                    <button className='button primary-button' >Register</button>
+
+                </form>
+
+                <p>Already have an account? <Link to={"/login"} >Login</Link> </p>
+            </div>
+        </main>
+    )
+}
+
+export default Register

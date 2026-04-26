@@ -1,69 +1,51 @@
-import React from "react";
-import "../auth.form.scss";
-import { Link, useNavigate } from "react-router";
-import { useAuth } from "../hooks/useAuth";
-import AuthLoading from "../components/AuthLoading";
+import React,{useState} from 'react'
+import { useNavigate, Link } from 'react-router'
+import Loader from '../../../components/Loader'
+import "../auth.form.scss"
+import { useAuth } from '../hooks/useAuth'
 
-const LoginPage = () => {
-  const { handleLogin } = useAuth();
-  const navigate = useNavigate();
+const Login = () => {
 
-  const [email, setEmail] = React.useState("");
-  const [password, setPassword] = React.useState("");
-  const [isSubmitting, setIsSubmitting] = React.useState(false);
+    const { loading, handleLogin } = useAuth()
+    const navigate = useNavigate()
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    try {
-      await handleLogin({ email, password });
-      navigate("/");
-    } catch (error) {
-      console.error("Login failed:", error);
-    } finally {
-      setIsSubmitting(false);
+    const [ email, setEmail ] = useState("")
+    const [ password, setPassword ] = useState("")
+
+    const handleSubmit = async (e) => {
+        e.preventDefault()
+        await handleLogin({email,password})
+        navigate('/')
     }
-  };
 
-  if (isSubmitting) {
-    return <AuthLoading label="Signing you in..." />;
-  }
+    if(loading){
+        return <Loader text="Logging you in..." />
+    }
 
-  return (
-    <main className="auth-page">
-      <div className="form-container">
-        <h1> Login</h1>
-        <form onSubmit={handleSubmit}>
-          <div className="input-grp">
-            <label htmlFor="email">Email</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              onChange={(e) => setEmail(e.target.value)}
-              value={email}
-              placeholder="Enter email address..."
-            />
-          </div>
-          <div className="input-grp">
-            <label htmlFor="password">Password</label>
-            <input
-              type="password"
-              id="password"
-              name="password"
-              onChange={(e) => setPassword(e.target.value)}
-              value={password}
-              placeholder="Enter password..."
-            />
-          </div>
-          <button className="btn btn-primary">Login</button>
-        </form>
-        <p>
-          Don't have an account? <Link to="/register">Register</Link>
-        </p>
-      </div>
-    </main>
-  );
-};
 
-export default LoginPage;
+    return (
+        <main>
+            <div className="form-container">
+                <h1>Login</h1>
+                <form onSubmit={handleSubmit}>
+                    <div className="input-group">
+                        <label htmlFor="email">Email</label>
+                        <input
+                            onChange={(e) => { setEmail(e.target.value) }}
+                            type="email" id="email" name='email' placeholder='Enter email address' />
+                    </div>
+                    <div className="input-group">
+                        <label htmlFor="password">Password</label>
+                        <input
+                            onChange={(e) => { setPassword(e.target.value) }}
+                            type="password" id="password" name='password' placeholder='Enter password' />
+                    </div>
+                    <button className='button primary-button' >Login</button>
+                </form>
+                <p>Don't have an account? <Link to={"/register"} >Register</Link> </p>
+            </div>
+        </main>
+    )
+}
+
+export default Login

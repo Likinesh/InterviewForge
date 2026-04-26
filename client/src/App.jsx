@@ -1,25 +1,26 @@
-import { RouterProvider } from "react-router";
-import { Toaster } from "react-hot-toast";
-import { router } from "./app.routes";
-import { AuthProvider } from "./features/auth/auth.context.jsx";
+import { RouterProvider } from "react-router"
+import { router } from "./app.routes.jsx"
+import { AuthProvider } from "./features/auth/auth.context.jsx"
+import { InterviewProvider } from "./features/interview/interview.context.jsx"
+import { Toaster } from "react-hot-toast"
 
 function App() {
+
   return (
     <AuthProvider>
-      <Toaster
-        position="top-right"
-        toastOptions={{
-          duration: 3000,
+      <InterviewProvider>
+        <RouterProvider router={router} />
+        <Toaster position="bottom-right" toastOptions={{
           style: {
-            background: "#111a31",
-            color: "#eaf1ff",
-            border: "1px solid rgba(255, 255, 255, 0.2)",
-          },
-        }}
-      />
-      <RouterProvider router={router} />
+            background: 'rgba(30, 37, 53, 0.8)',
+            color: '#fff',
+            backdropFilter: 'blur(12px)',
+            border: '1px solid rgba(255, 255, 255, 0.08)',
+          }
+        }} />
+      </InterviewProvider>
     </AuthProvider>
-  );
+  )
 }
 
-export default App;
+export default App

@@ -1,17 +1,23 @@
-import { createContext, useEffect, useState } from "react";
-import { getProfile } from "./services/auth.api";
+import { createContext,useState } from "react";
 
-export const AuthContext = createContext();
 
-export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+// eslint-disable-next-line react-refresh/only-export-components
+export const AuthContext = createContext()
 
-  
 
-  return (
-    <AuthContext.Provider value={{ user, setUser, setLoading, loading }}>
-      {children}
-    </AuthContext.Provider>
-  );
-};
+export const AuthProvider = ({ children }) => { 
+
+    const [user, setUser] = useState(null)
+    const [loading, setLoading] = useState(true)
+
+    
+
+
+    return (
+        <AuthContext.Provider value={{user,setUser,loading,setLoading}} >
+            {children}
+        </AuthContext.Provider>
+    )
+
+    
+}
