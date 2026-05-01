@@ -4,6 +4,7 @@ import { useInterview } from "../hooks/useInterview.js";
 import { useParams, useNavigate } from "react-router";
 import Loader from "../../../components/Loader";
 import Markdown from "react-markdown";
+import { useAnalytics } from "../../../hooks/useAnalytics";
 
 const NAV_ITEMS = [
   {
@@ -179,6 +180,7 @@ const RoadMapDay = ({ day }) => (
 
 // Main Component
 const Interview = () => {
+  const { trackEvent } = useAnalytics();
   const [activeNav, setActiveNav] = useState("technical");
   const {
     report,
@@ -221,7 +223,7 @@ const Interview = () => {
           <div className="nav-content">
             <button
               className="back-btn"
-              onClick={() => navigate("/")}
+              onClick={() => navigate("/dashboard")}
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -265,6 +267,7 @@ const Interview = () => {
           </div>
           <button
             onClick={() => {
+              trackEvent("resume_download_started");
               getResumePdf(interviewId);
             }}
             className="button primary-button"
@@ -301,9 +304,10 @@ const Interview = () => {
                     item={q}
                     index={i}
                     type="technical"
-                    onToggleBookmark={(qId, type) =>
-                      toggleBookmarkAction(interviewId, qId, type)
-                    }
+                    onToggleBookmark={(qId, type) => {
+                      trackEvent("question_bookmarked", { type });
+                      toggleBookmarkAction(interviewId, qId, type);
+                    }}
                   />
                 ))}
               </div>
@@ -325,9 +329,10 @@ const Interview = () => {
                     item={q}
                     index={i}
                     type="behavioral"
-                    onToggleBookmark={(qId, type) =>
-                      toggleBookmarkAction(interviewId, qId, type)
-                    }
+                    onToggleBookmark={(qId, type) => {
+                      trackEvent("question_bookmarked", { type });
+                      toggleBookmarkAction(interviewId, qId, type);
+                    }}
                   />
                 ))}
               </div>
@@ -378,7 +383,12 @@ const Interview = () => {
                   >
                     <p>You haven't tailored your resume yet.</p>
                     <button
-                      onClick={() => fixResumeAction(interviewId)}
+                      onClick={() => {
+                        trackEvent("resume_fix_started");
+                        fixResumeAction(interviewId).then(() => {
+                          trackEvent("resume_fix_success");
+                        });
+                      }}
                       className="button primary-button"
                       style={{
                         marginTop: "1rem",
@@ -443,7 +453,9 @@ const Interview = () => {
             <p className="skill-gaps__label">Improve Your Chances</p>
             <button
               onClick={() => {
+                trackEvent("resume_fix_started");
                 fixResumeAction(interviewId).then(() => {
+                  trackEvent("resume_fix_success");
                   setActiveNav("tailored");
                 });
               }}

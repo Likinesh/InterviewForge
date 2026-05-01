@@ -1,61 +1,85 @@
-import React,{useState} from 'react'
-import { useNavigate, Link } from 'react-router'
-import Loader from '../../../components/Loader'
-import { useAuth } from '../hooks/useAuth'
+import React, { useState } from "react";
+import { useNavigate, Link } from "react-router";
+import Loader from "../../../components/Loader";
+import { useAuth } from "../hooks/useAuth";
+import { useAnalytics } from "../../../hooks/useAnalytics";
+import SEO from "../../../components/SEO";
 
 const Register = () => {
+  const navigate = useNavigate();
+  const { loading, handleRegister } = useAuth();
+  const { trackEvent } = useAnalytics();
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
-    const navigate = useNavigate()
-    const [ username, setUsername ] = useState("")
-    const [ email, setEmail ] = useState("")
-    const [ password, setPassword ] = useState("")
-
-    const {loading,handleRegister} = useAuth()
-    
-    const handleSubmit = async (e) => {
-        e.preventDefault()
-        await handleRegister({username,email,password})
-        navigate("/")
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const success = await handleRegister({ username, email, password });
+    if (success) {
+      trackEvent("registration_success", { email, username });
+      navigate("/dashboard");
     }
+  };
 
-    if(loading){
-        return <Loader text="Registering your account..." />
-    }
+  if (loading) {
+    return <Loader text="Registering your account..." />;
+  }
 
-    return (
-        <main>
-            <div className="form-container">
-                <h1>Register</h1>
+  return (
+    <main>
+      <SEO title="Create Account" description="Join InterviewForge today and start preparing for your dream job with AI-powered interview coaching." />
+      <div className="form-container">
 
-                <form onSubmit={handleSubmit}>
+        <h1>Register</h1>
 
-                    <div className="input-group">
-                        <label htmlFor="username">Username</label>
-                        <input
-                            onChange={(e) => { setUsername(e.target.value) }}
-                            type="text" id="username" name='username' placeholder='Enter username' />
-                    </div>
-                    <div className="input-group">
-                        <label htmlFor="email">Email</label>
-                        <input
-                            onChange={(e) => { setEmail(e.target.value) }}
-                            type="email" id="email" name='email' placeholder='Enter email address' />
-                    </div>
-                    <div className="input-group">
-                        <label htmlFor="password">Password</label>
-                        <input
-                            onChange={(e) => { setPassword(e.target.value) }}
-                            type="password" id="password" name='password' placeholder='Enter password' />
-                    </div>
+        <form onSubmit={handleSubmit}>
+          <div className="input-group">
+            <label htmlFor="username">Username</label>
+            <input
+              onChange={(e) => {
+                setUsername(e.target.value);
+              }}
+              type="text"
+              id="username"
+              name="username"
+              placeholder="Enter username"
+            />
+          </div>
+          <div className="input-group">
+            <label htmlFor="email">Email</label>
+            <input
+              onChange={(e) => {
+                setEmail(e.target.value);
+              }}
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Enter email address"
+            />
+          </div>
+          <div className="input-group">
+            <label htmlFor="password">Password</label>
+            <input
+              onChange={(e) => {
+                setPassword(e.target.value);
+              }}
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter password"
+            />
+          </div>
 
-                    <button className='button primary-button' >Register</button>
+          <button className="button primary-button">Register</button>
+        </form>
 
-                </form>
+        <p>
+          Already have an account? <Link to={"/login"}>Login</Link>{" "}
+        </p>
+      </div>
+    </main>
+  );
+};
 
-                <p>Already have an account? <Link to={"/login"} >Login</Link> </p>
-            </div>
-        </main>
-    )
-}
-
-export default Register
+export default Register;

@@ -17,8 +17,10 @@ export const useAuth = () => {
             const data = await login({ email, password })
             setUser(data.user)
             toast.success("Welcome back!")
+            return true
         } catch (err) {
             toast.error(err.response?.data?.message || err.message || "Login failed")
+            return false
         } finally {
             setLoading(false)
         }
@@ -30,8 +32,10 @@ export const useAuth = () => {
             const data = await register({ username, email, password })
             setUser(data.user)
             toast.success("Registration successful!")
+            return true
         } catch (err) {
             toast.error(err.response?.data?.message || err.message || "Registration failed")
+            return false
         } finally {
             setLoading(false)
         }

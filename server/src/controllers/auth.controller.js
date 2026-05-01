@@ -49,6 +49,10 @@ async function registerUserController(req, res) {
       id: user._id,
       username: user.username,
       email: user.email,
+      role: user.role,
+      defaultResumeText: user.defaultResumeText,
+      defaultSelfDescription: user.defaultSelfDescription,
+      hasCompletedOnboarding: user.hasCompletedOnboarding,
     },
   });
 }
@@ -90,6 +94,10 @@ async function loginUserController(req, res) {
       id: user._id,
       username: user.username,
       email: user.email,
+      role: user.role,
+      defaultResumeText: user.defaultResumeText,
+      defaultSelfDescription: user.defaultSelfDescription,
+      hasCompletedOnboarding: user.hasCompletedOnboarding,
     },
   });
 }
@@ -125,6 +133,7 @@ async function getMeController(req, res) {
       id: user._id,
       username: user.username,
       email: user.email,
+      role: user.role,
       defaultResumeText: user.defaultResumeText,
       defaultSelfDescription: user.defaultSelfDescription,
       hasCompletedOnboarding: user.hasCompletedOnboarding,
@@ -151,6 +160,7 @@ async function updateProfileController(req, res) {
       id: user._id,
       username: user.username,
       email: user.email,
+      role: user.role,
       defaultResumeText: user.defaultResumeText,
       defaultSelfDescription: user.defaultSelfDescription,
       hasCompletedOnboarding: user.hasCompletedOnboarding,
@@ -196,6 +206,7 @@ async function completeOnboardingController(req, res) {
       id: user._id,
       username: user.username,
       email: user.email,
+      role: user.role,
       defaultResumeText: user.defaultResumeText,
       defaultSelfDescription: user.defaultSelfDescription,
       hasCompletedOnboarding: user.hasCompletedOnboarding,

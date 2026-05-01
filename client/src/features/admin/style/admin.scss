@@ -1,0 +1,570 @@
+@use "sass:color";
+
+// ── Variables ────────────────────────────────────────
+$bg-page: #09090e;
+$bg-sidebar: rgba(13, 17, 23, 0.8);
+$bg-card: rgba(22, 27, 34, 0.6);
+$bg-hover: rgba(255, 255, 255, 0.05);
+$border-color: rgba(255, 255, 255, 0.08);
+$text-primary: #f0f6fc;
+$text-secondary: #8b949e;
+$accent: #ff2d78;
+$accent-glow: rgba(255, 45, 120, 0.3);
+$blue: #58a6ff;
+$green: #3fb950;
+$yellow: #d29922;
+$red: #f85149;
+
+// ── Layout ───────────────────────────────────────────
+.admin-layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background: $bg-page;
+  color: $text-primary;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &.sidebar-open {
+    .admin-sidebar { width: 260px; }
+    .admin-main { margin-left: 0; }
+  }
+
+  &.sidebar-closed {
+    .admin-sidebar { 
+        width: 70px; 
+        .sidebar-logo span, .nav-item__label { display: none; }
+        .sidebar-header { justify-content: center; padding: 1.5rem 0.5rem; }
+        .nav-item { justify-content: center; padding: 0.75rem; }
+        .sidebar-footer { padding: 1rem 0.5rem; }
+    }
+  }
+}
+
+// ── Sidebar ──────────────────────────────────────────
+.admin-sidebar {
+  height: 100%;
+  background: $bg-sidebar;
+  backdrop-filter: blur(20px);
+  border-right: 1px solid $border-color;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+
+  .sidebar-header {
+    padding: 1.5rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid $border-color;
+
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .sidebar-toggle {
+      background: $bg-hover;
+      border: 1px solid $border-color;
+      color: $text-secondary;
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      
+      &:hover { color: $accent; border-color: $accent; }
+    }
+  }
+
+  .sidebar-nav {
+    flex: 1;
+    padding: 1.25rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .sidebar-footer {
+    padding: 1rem 0.75rem;
+    border-top: 1px solid $border-color;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.6rem;
+  color: $text-secondary;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: 500;
+
+  &__icon { font-size: 1.1rem; }
+
+  &:hover {
+    background: $bg-hover;
+    color: $text-primary;
+  }
+
+  &--active {
+    background: rgba($accent, 0.1);
+    color: $accent;
+    font-weight: 600;
+  }
+
+  &--danger:hover {
+    background: rgba($red, 0.1);
+    color: $red;
+  }
+}
+
+// ── Main Content ─────────────────────────────────────
+.admin-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0; // Fixes flex child overflow
+}
+
+.admin-topbar {
+  height: 64px;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid $border-color;
+  background: rgba($bg-page, 0.5);
+  backdrop-filter: blur(10px);
+
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    h2 { font-size: 1.25rem; font-weight: 700; margin: 0; }
+    
+    .mobile-toggle {
+        display: none;
+        background: none;
+        border: none;
+        color: $text-primary;
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+
+    .refresh-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 1.1rem;
+        opacity: 0.6;
+        transition: opacity 0.2s;
+        &:hover { opacity: 1; }
+    }
+
+    .admin-profile {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        
+        .profile-status {
+            width: 8px;
+            height: 8px;
+            background: $green;
+            border-radius: 50%;
+            box-shadow: 0 0 10px $green;
+        }
+    }
+  }
+}
+
+.admin-scroll-area {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  
+  &::-webkit-scrollbar { width: 6px; }
+  &::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 3px; }
+}
+
+// ── Tab Content ──────────────────────────────────────
+.tab-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+// ── Stat Cards ───────────────────────────────────────
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.modern-stat-card {
+  position: relative;
+  padding: 1.5rem;
+  background: $bg-card;
+  border: 1px solid $border-color;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+
+  &:hover { transform: translateY(-5px); }
+
+  .stat-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, transparent 30%, rgba(255,255,255,0.03) 70%);
+    pointer-events: none;
+  }
+
+  .stat-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .stat-label { font-size: 0.85rem; color: $text-secondary; font-weight: 500; }
+  .stat-value { font-size: 2rem; font-weight: 800; color: $text-primary; letter-spacing: -0.02em; }
+  .stat-sub { font-size: 0.75rem; color: $text-secondary; margin-top: 0.25rem; }
+
+  &--blue { border-left: 4px solid $blue; .stat-value { color: $blue; } }
+  &--pink { border-left: 4px solid $accent; .stat-value { color: $accent; } }
+  &--green { border-left: 4px solid $green; .stat-value { color: $green; } }
+  &--yellow { border-left: 4px solid $yellow; .stat-value { color: $yellow; } }
+}
+
+// ── Admin Cards ──────────────────────────────────────
+.admin-card {
+  background: $bg-card;
+  border: 1px solid $border-color;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  backdrop-filter: blur(10px);
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+
+    h3 { font-size: 1.1rem; font-weight: 700; margin: 0; }
+  }
+}
+
+// ── Tables ───────────────────────────────────────────
+.table-responsive {
+  overflow-x: auto;
+  margin: 0 -1.5rem;
+  padding: 0 1.5rem;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 0.5rem;
+  font-size: 0.9rem;
+
+  th {
+    text-align: left;
+    padding: 1rem;
+    color: $text-secondary;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  td {
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-top: 1px solid $border-color;
+    border-bottom: 1px solid $border-color;
+
+    &:first-child { border-left: 1px solid $border-color; border-top-left-radius: 0.5rem; border-bottom-left-radius: 0.5rem; }
+    &:last-child { border-right: 1px solid $border-color; border-top-right-radius: 0.5rem; border-bottom-right-radius: 0.5rem; }
+  }
+
+  tr:hover td { background: rgba(255, 255, 255, 0.04); }
+
+  &.condensed td { padding: 0.75rem 1rem; }
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  .user-avatar {
+    width: 36px;
+    height: 36px;
+    background: $bg-hover;
+    border: 1px solid $border-color;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: $accent;
+    text-transform: uppercase;
+  }
+
+  .user-details {
+    display: flex;
+    flex-direction: column;
+    
+    .user-name { font-weight: 600; color: $text-primary; }
+    .user-email { font-size: 0.75rem; color: $text-secondary; }
+  }
+}
+
+.role-badge {
+    padding: 0.25rem 0.6rem;
+    border-radius: 2rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    
+    &--admin { background: rgba($accent, 0.1); color: $accent; border: 1px solid rgba($accent, 0.2); }
+    &--user { background: rgba($blue, 0.1); color: $blue; border: 1px solid rgba($blue, 0.2); }
+}
+
+.score-pill {
+    padding: 0.2rem 0.6rem;
+    border-radius: 1rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    
+    &.high { color: $green; }
+    &.mid { color: $yellow; }
+    &.low { color: $red; }
+}
+
+.action-btn {
+    padding: 0.4rem 0.8rem;
+    border-radius: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+
+    &--danger {
+        background: rgba($red, 0.1);
+        color: $red;
+        &:hover { background: $red; color: white; }
+    }
+}
+
+// ── Charts ───────────────────────────────────────────
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  height: 250px;
+  gap: 1rem;
+  padding-top: 1rem;
+
+  &__col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    min-width: 40px;
+    height: 100%;
+  }
+
+  &__bar-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  &__bar {
+    width: 100%;
+    max-width: 40px;
+    background: linear-gradient(to top, rgba($accent, 0.1), $accent);
+    border-radius: 6px 6px 0 0;
+    transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba($accent, 0.3);
+  }
+
+  &__value { font-size: 0.75rem; font-weight: 700; color: $text-primary; }
+  &__label { font-size: 0.7rem; color: $text-secondary; margin-top: 0.75rem; white-space: nowrap; }
+}
+
+.mini-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 80px;
+    padding: 10px 0;
+    
+    &__bar {
+        flex: 1;
+        border-radius: 1px;
+        transition: height 0.3s;
+    }
+}
+
+.mini-chart-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.65rem;
+    color: $text-secondary;
+    padding-top: 0.5rem;
+}
+
+// ── Analytics Components ─────────────────────────────
+.endpoint-route {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: monospace;
+    font-size: 0.8rem;
+
+    .method {
+        padding: 0.1rem 0.3rem;
+        border-radius: 3px;
+        font-weight: 800;
+        &.get { color: $green; background: rgba($green, 0.1); }
+        &.post { color: $blue; background: rgba($blue, 0.1); }
+        &.put { color: $yellow; background: rgba($yellow, 0.1); }
+        &.delete { color: $red; background: rgba($red, 0.1); }
+    }
+}
+
+.latency-tag {
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    &.fast { color: $green; background: rgba($green, 0.1); }
+    &.slow { color: $red; background: rgba($red, 0.1); }
+}
+
+// ── Error Timeline ───────────────────────────────────
+.error-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-height: 500px;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+.error-node {
+    padding: 1.25rem;
+    background: rgba($red, 0.05);
+    border: 1px solid rgba($red, 0.1);
+    border-radius: 0.75rem;
+    
+    &__header {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 0.75rem;
+        flex-wrap: wrap;
+
+        .error-code { font-weight: 800; color: $red; font-family: monospace; }
+        .error-method { color: $yellow; font-weight: 600; font-size: 0.8rem; }
+        .error-path { font-family: monospace; font-size: 0.8rem; color: $text-secondary; }
+        .error-date { margin-left: auto; font-size: 0.7rem; color: $text-secondary; }
+    }
+
+    .error-msg { font-size: 0.85rem; line-height: 1.5; color: $text-primary; margin: 0; }
+}
+
+// ── Responsive ───────────────────────────────────────
+@media (max-width: 1024px) {
+    .admin-layout.sidebar-open {
+        .admin-sidebar { width: 70px; }
+        .sidebar-logo span, .nav-item__label { display: none; }
+    }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .admin-layout {
+        &.sidebar-open .admin-sidebar { width: 0; }
+        &.sidebar-closed .admin-sidebar { width: 0; }
+    }
+    
+    .admin-topbar {
+        padding: 0 1.25rem;
+        .topbar-left .mobile-toggle { display: block; }
+        .admin-profile { display: none; }
+    }
+
+    .admin-scroll-area { padding: 1.25rem; }
+    .stats-grid { grid-template-columns: 1fr; }
+    
+    .admin-sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 260px !important;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        
+        .sidebar-logo span, .nav-item__label { display: block !important; }
+    }
+
+    .sidebar-open .admin-sidebar { transform: translateX(0); }
+}

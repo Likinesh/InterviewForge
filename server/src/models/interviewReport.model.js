@@ -1,6 +1,5 @@
 const mongoose = require('mongoose');
 
-
 const technicalQuestionSchema = new mongoose.Schema({
     question: {
         type: String,
@@ -103,7 +102,8 @@ const interviewReportSchema = new mongoose.Schema({
     timestamps: true
 })
 
+// Index for efficient per-user queries sorted by date
+interviewReportSchema.index({ user: 1, createdAt: -1 });
 
 const interviewReportModel = mongoose.model("InterviewReport", interviewReportSchema);
-
 module.exports = interviewReportModel;  

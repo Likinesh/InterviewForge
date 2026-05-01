@@ -5,8 +5,11 @@ import { useAuth } from "../../auth/hooks/useAuth.js";
 import { useNavigate } from "react-router";
 import Loader from "../../../components/Loader";
 import { Joyride, STATUS } from "react-joyride";
+import { useAnalytics } from "../../../hooks/useAnalytics";
+import SEO from "../../../components/SEO";
 
 const Home = () => {
+  const { trackEvent } = useAnalytics();
   const { loading, generateReport, reports, trends } = useInterview();
   const { handleLogout, user, handleCompleteOnboarding } = useAuth();
   const [jobDescription, setJobDescription] = useState("");
@@ -15,6 +18,22 @@ const Home = () => {
   const resumeInputRef = useRef();
 
   const navigate = useNavigate();
+
+  const handleGenerateReport = async () => {
+    trackEvent("report_generation_started");
+    const formData = new FormData();
+    formData.append("jobDescription", jobDescription);
+    formData.append("selfDescription", selfDescription);
+    if (selectedFile) formData.append("resume", selectedFile);
+
+    const success = await generateReport(formData);
+    if (success) {
+      trackEvent("report_generation_success");
+      setJobDescription("");
+      setSelfDescription("");
+      setSelectedFile(null);
+    }
+  };
 
   const hasDefaultProfile = Boolean(
     user?.defaultResumeText || user?.defaultSelfDescription,
@@ -30,16 +49,6 @@ const Home = () => {
     if (resumeInputRef.current) {
       resumeInputRef.current.value = "";
     }
-  };
-
-  const handleGenerateReport = async () => {
-    const resumeFile = resumeInputRef.current?.files?.[0];
-    const data = await generateReport({
-      jobDescription,
-      selfDescription,
-      resumeFile,
-    });
-    navigate(`/interview/${data._id}`);
   };
 
   const tourSteps = [
@@ -69,6 +78,7 @@ const Home = () => {
   const handleJoyrideCallback = (data) => {
     const { status } = data;
     if ([STATUS.FINISHED, STATUS.SKIPPED].includes(status)) {
+      trackEvent("onboarding_completed", { status });
       handleCompleteOnboarding();
     }
   };
@@ -79,6 +89,7 @@ const Home = () => {
 
   return (
     <div className="home-page">
+      <SEO title="My Dashboard" description="Generate your interview strategy, track your match score progress, and view your recent reports." />
       {!user?.hasCompletedOnboarding && (
         <Joyride
           steps={tourSteps}
@@ -118,6 +129,34 @@ const Home = () => {
           gap: "1rem",
         }}
       >
+        {user?.role === "admin" && (
+          <button
+            onClick={() => navigate("/admin")}
+            style={{
+              background: "rgba(255, 45, 120, 0.1)",
+              border: "1px solid rgba(255, 45, 120, 0.3)",
+              color: "#ff2d78",
+              padding: "0.5rem 1rem",
+              borderRadius: "0.5rem",
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              gap: "0.5rem",
+              transition: "all 0.2s",
+              fontSize: "0.85rem",
+              fontWeight: 600,
+            }}
+            onMouseOver={(e) => {
+              e.currentTarget.style.background = "rgba(255, 45, 120, 0.2)";
+            }}
+            onMouseOut={(e) => {
+              e.currentTarget.style.background = "rgba(255, 45, 120, 0.1)";
+            }}
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Admin
+          </button>
+        )}
         <button
           className="tour-settings"
           onClick={() => navigate("/settings")}

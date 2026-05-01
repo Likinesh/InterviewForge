@@ -507,3 +507,70 @@ $severity-low: #3fb950;
         border-color: rgba($severity-low, 0.25);
     }
 }
+
+// ── Responsive ───────────────────────────────────────────────────────────────
+@media (max-width: 1024px) {
+    .interview-nav {
+        width: 180px;
+    }
+    .interview-sidebar {
+        width: 200px;
+    }
+}
+
+@media (max-width: 900px) {
+    .interview-page {
+        padding: 0.5rem;
+    }
+
+    .interview-layout {
+        flex-direction: column;
+        border-radius: 0;
+        border: none;
+        background: transparent;
+        backdrop-filter: none;
+    }
+
+    .interview-divider, .sidebar-divider {
+        display: none;
+    }
+
+    .interview-nav {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 0.75rem;
+        background: $bg-card;
+        border-bottom: 1px solid $border-color;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        
+        &__label { display: none; }
+        &__item {
+            white-space: nowrap;
+            width: auto;
+            padding: 0.5rem 0.75rem;
+        }
+    }
+
+    .interview-content {
+        padding: 1.5rem 1rem;
+        max-height: none;
+    }
+
+    .interview-sidebar {
+        width: 100%;
+        background: $bg-card;
+        border-top: 1px solid $border-color;
+        padding: 1.5rem;
+    }
+
+    .match-score {
+        flex-direction: row;
+        justify-content: space-between;
+        width: 100%;
+        &__ring { width: 60px; height: 60px; }
+        &__value { font-size: 1.2rem; }
+    }
+}

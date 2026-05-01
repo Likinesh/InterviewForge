@@ -12,5 +12,8 @@ const tokenBlacklistSchema = new mongoose.Schema(
   },
 );
 
+// Auto-delete blacklisted tokens after 24 hours (matches JWT expiry)
+tokenBlacklistSchema.index({ createdAt: 1 }, { expireAfterSeconds: 86400 });
+
 const TokenBlacklist = mongoose.model("blacklistTokens", tokenBlacklistSchema);
 module.exports = TokenBlacklist;

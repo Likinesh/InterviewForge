@@ -1,49 +1,106 @@
-main{
-    min-height: 100vh;
+main {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  background: radial-gradient(circle at top right, rgba(255, 45, 113, 0.05), transparent 400px),
+              radial-gradient(circle at bottom left, rgba(63, 185, 80, 0.03), transparent 400px);
+
+  .form-container {
     width: 100%;
-
+    max-width: 420px;
+    background: rgba(22, 27, 34, 0.4);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 2.5rem;
+    border-radius: 1.5rem;
     display: flex;
-    justify-content: center;
-    align-items: center;
+    flex-direction: column;
+    gap: 1.5rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
 
-
-    .form-container{
-        min-width: 350px;
-        background: rgba(22, 27, 34, 0.4);
-        backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        padding: 2.5rem;
-        border-radius: 1rem;
-
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+      font-family: serif;
+      background: linear-gradient(135deg, #fff 0%, rgba(255, 255, 255, 0.7) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
     }
 
-    form{
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
+    @media (max-width: 480px) {
+      padding: 1.5rem;
+      border-radius: 1rem;
+    }
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.7);
+      margin-left: 0.25rem;
     }
 
-    .input-group{
-        display: flex;
-        flex-direction: column;
+    input {
+      background: rgba(13, 17, 23, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      outline: none;
+      padding: 0.875rem 1rem;
+      border-radius: 0.75rem;
+      color: #fff;
+      font-size: 1rem;
+      transition: all 0.2s ease;
 
-        gap: 0.5rem;
+      &:focus {
+        border-color: #ff1f71;
+        box-shadow: 0 0 0 4px rgba(255, 31, 113, 0.1);
+        background: rgba(13, 17, 23, 0.8);
+      }
 
-
-        input{
-            border: none;
-            outline: none;
-            padding-inline: 1rem;
-            padding-block: 0.75rem;
-            border-radius: 0.75rem;
-        }
+      &::placeholder {
+        color: rgba(255, 255, 255, 0.3);
+      }
     }
+  }
 
-    a{
-        color: #e1034d;
-        text-decoration: none;
+  .primary-button {
+    margin-top: 0.5rem;
+    padding: 0.875rem;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+  }
+
+  p {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    margin: 0;
+  }
+
+  a {
+    color: #ff1f71;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s;
+
+    &:hover {
+      text-decoration: underline;
+      filter: brightness(1.2);
     }
+  }
 }

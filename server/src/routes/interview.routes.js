@@ -2,24 +2,26 @@ const express = require("express");
 const authMiddleware = require("../middleware/auth.middleware");
 const interviewController = require("../controllers/interview.controller");
 const upload = require("../middleware/file.middleware");
+const { aiGenerationLimiter } = require("../middleware/rateLimiter");
 
 const interviewRouter = express.Router();
 
 /**
  * @route POST /api/interview/
- * @description generate new interview report on the basis of user self description,resume pdf and job description.
+ * @description generate new interview report (AI-powered, rate-limited)
  * @access private
  */
 interviewRouter.post(
   "/",
   authMiddleware.authUser,
+  aiGenerationLimiter,
   upload.single("resume"),
   interviewController.generateInterViewReportController,
 );
 
 /**
  * @route GET /api/interview/report/:interviewId
- * @description get interview report by interviewId.
+ * @description get interview report by interviewId
  * @access private
  */
 interviewRouter.get(
@@ -30,7 +32,7 @@ interviewRouter.get(
 
 /**
  * @route GET /api/interview/
- * @description get all interview reports of logged in user.
+ * @description get all interview reports of logged in user
  * @access private
  */
 interviewRouter.get(
@@ -40,8 +42,8 @@ interviewRouter.get(
 );
 
 /**
- * @route GET /api/interview/resume/pdf
- * @description generate resume pdf on the basis of user self description, resume content and job description.
+ * @route POST /api/interview/resume/pdf/:interviewReportId
+ * @description generate resume PDF
  * @access private
  */
 interviewRouter.post(
@@ -52,12 +54,13 @@ interviewRouter.post(
 
 /**
  * @route POST /api/interview/resume/fix/:interviewId
- * @description fix/tailor resume using AI and store in db
+ * @description fix/tailor resume using AI (rate-limited)
  * @access private
  */
 interviewRouter.post(
   "/resume/fix/:interviewId",
   authMiddleware.authUser,
+  aiGenerationLimiter,
   interviewController.fixResumeController,
 );
 

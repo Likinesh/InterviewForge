@@ -4,9 +4,16 @@ import Register from "./features/auth/pages/Register";
 import Home from "./features/interview/pages/Home";
 import Interview from "./features/interview/pages/Interview";
 import Settings from "./features/auth/pages/Settings";
+import Landing from "./features/landing/pages/Landing";
+import AdminDashboard from "./features/admin/pages/AdminDashboard";
 import ProtectedRoute from "./features/auth/components/ProtectedRoute";
+import AdminRoute from "./features/admin/components/AdminRoute";
 
 export const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <Landing />,
+  },
   {
     path: "/login",
     element: <Login />,
@@ -16,7 +23,7 @@ export const router = createBrowserRouter([
     element: <Register />,
   },
   {
-    path: "/",
+    path: "/dashboard",
     element: (
       <ProtectedRoute>
         <Home />
@@ -37,6 +44,14 @@ export const router = createBrowserRouter([
       <ProtectedRoute>
         <Settings />
       </ProtectedRoute>
+    ),
+  },
+  {
+    path: "/admin",
+    element: (
+      <AdminRoute>
+        <AdminDashboard />
+      </AdminRoute>
     ),
   },
 ]);

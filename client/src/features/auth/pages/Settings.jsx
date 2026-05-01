@@ -69,7 +69,7 @@ const Settings = () => {
         }}
       >
         <button
-          onClick={() => navigate("/")}
+          onClick={() => navigate("/dashboard")}
           style={{
             background: "none",
             border: "none",
