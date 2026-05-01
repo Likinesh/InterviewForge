@@ -9,7 +9,7 @@ const doubleCsrfOptions = {
   cookieName: "ps-csrf-token",
   cookieOptions: {
     httpOnly: true,
-    sameSite: "lax", // Must be lax or none for cross-site requests
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
     path: "/",
     secure: process.env.NODE_ENV === "production",
   },

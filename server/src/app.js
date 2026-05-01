@@ -39,7 +39,9 @@ app.use(cookieParser());
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:5174",
-  process.env.CLIENT_URL, // For production (Vercel URL)
+  "https://interview-forge-virid.vercel.app", // Current deployment
+  "https://interview-forge.vercel.app",       // Production alias
+  process.env.CLIENT_URL,                      // Environment variable
 ].filter(Boolean);
 
 app.use(
