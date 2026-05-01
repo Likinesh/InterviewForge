@@ -186,7 +186,7 @@ The platform also includes an AI resume fixer that rewrites resumes for ATS opti
 ## Project Structure
 
 ```
-ai-job-helper/
+InterviewForge/
 ├── client/                          # React frontend
 │   ├── public/
 │   ├── src/
