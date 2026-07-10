@@ -39,6 +39,10 @@ async function generateInterViewReportController(req, res) {
       .json({ message: "Either a resume or a self description is required." });
   }
 
+  if (!jobDescription || jobDescription.trim() === "") {
+    return res.status(400).json({ message: "Job description is required." });
+  }
+
   const interViewReportByAi = await generateInterviewReport({
     resume: resumeText,
     selfDescription,

@@ -2,6 +2,23 @@ const userModel = require("../models/user.model");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const TokenBlacklist = require("../models/token_blacklist.model");
+const { z } = require("zod");
+
+const registerSchema = z.object({
+  username: z.string().min(1, "Username is required"),
+  email: z.string().email("Invalid email"),
+  password: z.string().min(6, "Password must be at least 6 characters")
+});
+
+const loginSchema = z.object({
+  email: z.string().email("Invalid email"),
+  password: z.string().min(1, "Password is required")
+});
+
+const updatePasswordSchema = z.object({
+  currentPassword: z.string().min(1, "Current password is required"),
+  newPassword: z.string().min(6, "New password must be at least 6 characters")
+});
 
 const cookieOptions = {
   httpOnly: true,
@@ -16,13 +33,13 @@ const cookieOptions = {
  * @access Public
  */
 async function registerUserController(req, res) {
-  const { username, email, password } = req.body;
-
-  if (!username || !email || !password) {
+  const parseResult = registerSchema.safeParse(req.body);
+  if (!parseResult.success) {
     return res.status(400).json({
-      message: "Please provide username, email and password",
+      message: parseResult.error.errors[0].message,
     });
   }
+  const { username, email, password } = parseResult.data;
 
   const isUserAlreadyExists = await userModel.findOne({
     $or: [{ username }, { email }],
@@ -70,7 +87,13 @@ async function registerUserController(req, res) {
  * @access Public
  */
 async function loginUserController(req, res) {
-  const { email, password } = req.body;
+  const parseResult = loginSchema.safeParse(req.body);
+  if (!parseResult.success) {
+    return res.status(400).json({
+      message: parseResult.error.errors[0].message,
+    });
+  }
+  const { email, password } = parseResult.data;
 
   const user = await userModel.findOne({ email });
 
@@ -181,7 +204,13 @@ async function updateProfileController(req, res) {
  * @access private
  */
 async function updatePasswordController(req, res) {
-  const { currentPassword, newPassword } = req.body;
+  const parseResult = updatePasswordSchema.safeParse(req.body);
+  if (!parseResult.success) {
+    return res.status(400).json({
+      message: parseResult.error.errors[0].message,
+    });
+  }
+  const { currentPassword, newPassword } = parseResult.data;
   const user = await userModel.findById(req.user.id);
 
   const isPasswordValid = await bcrypt.compare(currentPassword, user.password);

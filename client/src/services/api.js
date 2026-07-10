@@ -35,7 +35,7 @@ api.interceptors.request.use(
         await fetchCsrfToken();
       }
       if (csrfToken) {
-        config.headers["X-CSRF-Token"] = csrfToken;
+        config.headers["x-csrf-token"] = csrfToken;
       }
     }
     return config;
@@ -55,7 +55,7 @@ api.interceptors.response.use(
       originalRequest._retry = true;
       await fetchCsrfToken();
       if (csrfToken) {
-        originalRequest.headers["X-CSRF-Token"] = csrfToken;
+        originalRequest.headers["x-csrf-token"] = csrfToken;
         return api(originalRequest);
       }
     }

@@ -1,7 +1,7 @@
 const express = require("express");
 const cookieParser = require("cookie-parser");
 const cors = require("cors");
-
+const helmet = require("helmet");
 const authRouter = require("./routes/auth.routes");
 const interviewRouter = require("./routes/interview.routes");
 const adminRouter = require("./routes/admin.routes");
@@ -15,7 +15,10 @@ const { doubleCsrfProtection, generateCsrfToken } = require("./config/csrf");
 
 const app = express();
 
-// ── Core Middleware ──────────────────────────────────────
+//  Security Headers
+app.use(helmet());
+
+//  Core Middleware 
 app.use(express.json());
 app.use((req, res, next) => {
   // Express 5 exposes req.query as a getter-only property, so sanitize in place.
@@ -51,7 +54,7 @@ app.use(
   }),
 );
 
-// ── CSRF Protection (Double Submit Cookie) ─────────────
+// CSRF Protection (Double Submit Cookie)
 // Expose the token generation endpoint
 app.get("/api/csrf-token", (req, res) => {
   res.json({ csrfToken: generateCsrfToken(req, res) });
@@ -60,13 +63,13 @@ app.get("/api/csrf-token", (req, res) => {
 // Protect all non-GET routes
 app.use(doubleCsrfProtection);
 
-// ── Rate Limiting ───────────────────────────────────────
+//  Rate Limiting 
 app.use("/api", apiLimiter);
 
-// ── Request Logging (Analytics) ─────────────────────────
+//  Request Logging (Analytics) 
 app.use(requestLogger);
 
-// ── Health Check ────────────────────────────────────────
+//  Health Check
 app.get("/api/health", (req, res) => {
   const mongoose = require("mongoose");
   res.status(200).json({
@@ -78,13 +81,13 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// ── Routes ──────────────────────────────────────────────
+//  Routes
 app.use("/api/auth", authRouter);
 app.use("/api/interview", interviewRouter);
 app.use("/api/admin", adminRouter);
 
 
-// ── Global Error Handler (must be LAST) ─────────────────
+//  Global Error Handler (must be LAST) 
 app.use(errorHandler);
 
 module.exports = app;
