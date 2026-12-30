@@ -559,3 +559,84 @@ $green: #3fb950;
   }
 }
 
+// ── Aceternity UI Components (Scoped, Pure SCSS) ─────
+.acet-spotlight {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  width: 120%;
+  height: 150%;
+  top: -45%;
+  left: -10%;
+}
+
+.acet-grid-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(ellipse 65% 55% at 50% 20%, #000 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 65% 55% at 50% 20%, #000 55%, transparent 100%);
+}
+
+.acet-card-spotlight {
+  position: relative;
+  overflow: hidden;
+
+  &__glow {
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 0;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.acet-hover-border {
+  position: relative;
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 45, 120, 0.14);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &__ring {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    filter: blur(3px);
+    pointer-events: none;
+  }
+
+  &__inner {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 2rem;
+    border-radius: 0.55rem;
+    background: linear-gradient(135deg, $accent, color.adjust($accent, $lightness: -8%));
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+}
+
