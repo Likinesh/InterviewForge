@@ -1,6 +1,9 @@
 import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router";
 import { useAuth } from "../../auth/hooks/useAuth";
+import { Spotlight } from "../../../components/ui/Spotlight";
+import { CardSpotlight } from "../../../components/ui/CardSpotlight";
+import { HoverBorderGradient } from "../../../components/ui/HoverBorderGradient";
 import "../style/landing.scss";
 import SEO from "../../../components/SEO";
 
@@ -60,8 +63,10 @@ const Landing = () => {
         </div>
       </nav>
 
-      {/* Hero─ */}
+      {/* Hero with Aceternity Spotlight */}
       <section className="hero">
+        <Spotlight className="acet-spotlight--hero" fill="#ff2d78" />
+        <div className="acet-grid-backdrop" aria-hidden="true" />
         <div className="hero__glow" />
         <div className="hero__content">
           <div className="hero__badge">🚀 AI-Powered Interview Preparation</div>
@@ -76,9 +81,9 @@ const Landing = () => {
             skill gap analysis, and a day-by-day preparation plan.
           </p>
           <div className="hero__cta">
-            <button className="cta-btn cta-btn--primary" onClick={() => navigate("/register")}>
+            <HoverBorderGradient onClick={() => navigate("/register")}>
               Start Free — No Credit Card
-            </button>
+            </HoverBorderGradient>
             <button className="cta-btn cta-btn--ghost" onClick={() => document.getElementById("features").scrollIntoView({ behavior: "smooth" })}>
               See How It Works ↓
             </button>
@@ -221,11 +226,11 @@ const Landing = () => {
 };
 
 const FeatureCard = ({ icon, title, description }) => (
-  <div className="feature-card animate-on-scroll">
+  <CardSpotlight className="feature-card animate-on-scroll">
     <span className="feature-card__icon">{icon}</span>
     <h3>{title}</h3>
     <p>{description}</p>
-  </div>
+  </CardSpotlight>
 );
 
 const Step = ({ number, title, description }) => (
